@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lali Global App</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* PHONE UI */
+.app {
+  width: 360px;
+  height: 700px;
+  background: #111827;
+  border-radius: 35px;
+  padding: 20px;
+  color: white;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 22px;
+}
+
+.toggle {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* QUOTE CARD */
+.quote-card {
+  margin-top: 40px;
+  background: linear-gradient(135deg,#6366f1,#9333ea);
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  animation: fade 1s ease;
+}
+
+.quote {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.author {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 30px;
+  width: 100%;
+  padding: 15px;
+  border-radius: 20px;
+  border: none;
+  background: #22c55e;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background: #16a34a;
+}
+
+/* GRID */
+.grid {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.card {
+  background: #1f2937;
+  padding: 15px;
+  border-radius: 18px;
+  font-size: 14px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: #374151;
+}
+
+/* DARK LIGHT MODE */
+.light {
+  background: #f3f4f6;
+  color: black;
+}
+
+.light .app {
+  background: white;
+  color: black;
+}
+
+.light .card {
+  background: #e5e7eb;
+}
+
+.light .quote-card {
+  background: linear-gradient(135deg,#ff7eb3,#ff758c);
+}
+
+/* ANIMATION */
+@keyframes fade {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  
+  <div class="header">
+    <h1>🌍 Lali App</h1>
+    <div class="toggle" onclick="toggleMode()">🌙</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote" id="quote">Believe in yourself.</div>
+    <div class="author" id="author">— You</div>
+  </div>
+
+  <button class="btn" onclick="newQuote()">New Quote</button>
+
+  <div class="grid">
+    <div class="card">💡 Stay Positive</div>
+    <div class="card">🔥 Work Hard</div>
+    <div class="card">🌈 Be Happy</div>
+    <div class="card">🚀 Keep Growing</div>
+  </div>
+
+</div>
+
+<script>
+
+const quotes = [
+  {q:"Believe in yourself.", a:"Unknown"},
+  {q:"Dream big and dare to fail.", a:"Norman Vaughan"},
+  {q:"Stay hungry, stay foolish.", a:"Steve Jobs"},
+  {q:"Push yourself, no one else will.", a:"Unknown"},
+  {q:"Success is not final, failure is not fatal.", a:"Churchill"},
+  {q:"Happiness depends upon ourselves.", a:"Aristotle"}
+];
+
+function newQuote(){
+  let random = quotes[Math.floor(Math.random()*quotes.length)];
+  document.getElementById("quote").innerText = random.q;
+  document.getElementById("author").innerText = "— " + random.a;
+}
+
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+</script>
+
+</body>
+</html>
